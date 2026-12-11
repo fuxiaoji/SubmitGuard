@@ -1,0 +1,39 @@
+services:
+  app:
+    build:
+      context: .
+      target: web
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      SG_PUBLIC: "${SG_PUBLIC:-1}"
+      SG_SPOOL: /spool
+    volumes:
+      - data:/data
+      - jobs:/spool
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 80
+    mem_limit: 768m
+    depends_on: [compiler]
+  compiler:
+    build:
+      context: .
+      target: worker
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+    volumes:
+      - jobs:/spool
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 40
+    mem_limit: 768m
+    cpus: 1.5
+volumes:
+  data:
+  jobs:

@@ -181,6 +181,24 @@ def compile_latex(main,folder,out):
         if os.name=='nt':
             from .winbox import run
             code=run(work,args,24)
+        elif os.getenv('SG_SPOOL'):
+            import secrets,time
+            job=Path(os.environ['SG_SPOOL'])/secrets.token_hex(16)
+            try:
+                shutil.copytree(work,job/'input')
+                (job/'pending').write_text(main.name,encoding='utf8')
+                (job/'pending').rename(job/'ready')
+                deadline=time.monotonic()+35
+                while not (job/'done').exists():
+                    if time.monotonic()>deadline:raise TimeoutError('隔离编译队列超时')
+                    time.sleep(.15)
+                log=(job/'transcript').read_text('utf8')
+                result=job/'result.pdf'
+                if result.is_file() and not result.is_symlink() and inspect_pdf(result):
+                    shutil.copyfile(result,out)
+                    return True,log
+                return False,log
+            finally:shutil.rmtree(job,ignore_errors=True)
         elif os.getenv('SG_TEX_WORKER')=='1' and os.getuid()!=0:
             # Container launched with no network, read-only root, and no application secrets.
             p=subprocess.run(['pdflatex',*args],cwd=work,env={'PATH':'/usr/bin:/bin','HOME':str(work),'openin_any':'p','openout_any':'p','MKTEXPK':'0'},capture_output=True,timeout=24)
