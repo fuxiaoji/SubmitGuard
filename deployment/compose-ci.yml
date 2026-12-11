@@ -1,0 +1,14 @@
+name: Verify Compose
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach --wait --wait-timeout 120
+      - run: python tests/compose_smoke.py
+      - if: always()
+        run: docker compose logs --tail 60 && docker compose down --volumes
