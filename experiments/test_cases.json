@@ -1,0 +1,428 @@
+[
+  {
+    "id": "A01",
+    "title": "初稿署名未隐藏",
+    "venue": "iclr",
+    "source": "",
+    "variants": [
+      "iclr",
+      "signed"
+    ],
+    "mode": "audit",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "A02",
+    "title": "已匿名源码配带作者元数据 PDF",
+    "venue": "iclr",
+    "source": "",
+    "variants": [
+      "iclr",
+      "meta"
+    ],
+    "mode": "audit",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "A03",
+    "title": "摘要超出上限一词",
+    "venue": "plosone",
+    "source": "",
+    "variants": [
+      "signed",
+      "long",
+      "letter"
+    ],
+    "mode": "audit",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "A04",
+    "title": "标题页无真实署名且无投稿信",
+    "venue": "plosone",
+    "source": "",
+    "variants": [],
+    "mode": "audit",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "A05",
+    "title": "插图文件不存在",
+    "venue": "ploscomp",
+    "source": "",
+    "variants": [
+      "signed",
+      "broken",
+      "letter"
+    ],
+    "mode": "audit",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "A06",
+    "title": "稿件有未定义引用键",
+    "venue": "iclr",
+    "source": "",
+    "variants": [
+      "iclr",
+      "citation"
+    ],
+    "mode": "audit",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "A07",
+    "title": "恰好三百词与独立投稿信",
+    "venue": "plosone",
+    "source": "",
+    "variants": [
+      "signed",
+      "edge",
+      "letter"
+    ],
+    "mode": "audit",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "A08",
+    "title": "终稿缺少基金披露，不检查匿名",
+    "venue": "neurips",
+    "source": "",
+    "variants": [
+      "neurips",
+      "signed",
+      "final"
+    ],
+    "mode": "audit",
+    "stage": "final",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "A09",
+    "title": "十页含参考文献，正文界限不明",
+    "venue": "iclr",
+    "source": "",
+    "variants": [
+      "iclr",
+      "pages"
+    ],
+    "mode": "audit",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "A10",
+    "title": "正文以自然语言泄露身份",
+    "venue": "iclr",
+    "source": "",
+    "variants": [
+      "iclr",
+      "leak"
+    ],
+    "mode": "audit",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "B01",
+    "title": "隐藏显式署名并核对 PDF",
+    "venue": "iclr",
+    "source": "",
+    "variants": [
+      "iclr",
+      "signed"
+    ],
+    "mode": "repair",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "B02",
+    "title": "清理显式 pdfauthor",
+    "venue": "iclr",
+    "source": "",
+    "variants": [
+      "iclr",
+      "metadata"
+    ],
+    "mode": "repair",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "B03",
+    "title": "缺少 amsmath 的数学文本",
+    "venue": "plosone",
+    "source": "",
+    "variants": [
+      "signed",
+      "math",
+      "letter"
+    ],
+    "mode": "repair",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "B04",
+    "title": "补入黑板粗体符号依赖",
+    "venue": "iclr",
+    "source": "",
+    "variants": [
+      "iclr",
+      "blackboard"
+    ],
+    "mode": "repair",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "B05",
+    "title": "恢复唯一同名图表路径",
+    "venue": "plosone",
+    "source": "",
+    "variants": [
+      "signed",
+      "moved",
+      "letter"
+    ],
+    "mode": "repair",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "B06",
+    "title": "生成可编辑投稿信草稿",
+    "venue": "plosone",
+    "source": "",
+    "variants": [
+      "signed"
+    ],
+    "mode": "repair",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "B07",
+    "title": "更正预印本显示模式",
+    "venue": "neurips",
+    "source": "",
+    "variants": [
+      "neurips",
+      "preprint",
+      "signed"
+    ],
+    "mode": "repair",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "B08",
+    "title": "加入缺失的会议样式和表格宏包",
+    "venue": "iclr",
+    "source": "",
+    "variants": [
+      "table"
+    ],
+    "mode": "repair",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "B09",
+    "title": "复合依赖缺失与匿名",
+    "venue": "iclr",
+    "source": "",
+    "variants": [
+      "signed",
+      "math",
+      "blackboard"
+    ],
+    "mode": "repair",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "B10",
+    "title": "缺少原始图像，禁止造图",
+    "venue": "plosone",
+    "source": "",
+    "variants": [
+      "signed",
+      "broken"
+    ],
+    "mode": "repair",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "C01",
+    "title": "两会之间切换样式",
+    "venue": "iclr",
+    "source": "neurips",
+    "variants": [
+      "neurips"
+    ],
+    "mode": "migrate",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "C02",
+    "title": "反向迁移并保留待填清单",
+    "venue": "neurips",
+    "source": "iclr",
+    "variants": [
+      "iclr"
+    ],
+    "mode": "migrate",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "C03",
+    "title": "带身份信息转入双盲模板",
+    "venue": "iclr",
+    "source": "neurips",
+    "variants": [
+      "neurips",
+      "signed",
+      "metadata"
+    ],
+    "mode": "migrate",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "C04",
+    "title": "迁移带数学表达式的稿件",
+    "venue": "neurips",
+    "source": "iclr",
+    "variants": [
+      "iclr",
+      "math"
+    ],
+    "mode": "migrate",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "C05",
+    "title": "转投后修复表格渲染",
+    "venue": "iclr",
+    "source": "neurips",
+    "variants": [
+      "neurips",
+      "table"
+    ],
+    "mode": "migrate",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "C06",
+    "title": "复核计算生物学作者摘要",
+    "venue": "ploscomp",
+    "source": "plosone",
+    "variants": [
+      "signed",
+      "letter"
+    ],
+    "mode": "migrate",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "C07",
+    "title": "保留已有作者摘要与投稿信",
+    "venue": "plosone",
+    "source": "ploscomp",
+    "variants": [
+      "signed",
+      "summary",
+      "letter"
+    ],
+    "mode": "migrate",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "C08",
+    "title": "同模板换刊并补投稿信草稿",
+    "venue": "ploscomp",
+    "source": "plosone",
+    "variants": [
+      "signed",
+      "math"
+    ],
+    "mode": "migrate",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "C09",
+    "title": "双向差分与引用资源路径调整",
+    "venue": "neurips",
+    "source": "iclr",
+    "variants": [
+      "iclr",
+      "moved",
+      "signed"
+    ],
+    "mode": "migrate",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  },
+  {
+    "id": "C10",
+    "title": "不能由规则自动改写的超长摘要",
+    "venue": "plosone",
+    "source": "ploscomp",
+    "variants": [
+      "signed",
+      "long",
+      "summary",
+      "letter"
+    ],
+    "mode": "migrate",
+    "stage": "initial",
+    "origin": "constructed",
+    "split": "evaluation"
+  }
+]

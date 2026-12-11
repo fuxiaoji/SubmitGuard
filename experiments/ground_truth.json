@@ -1,0 +1,251 @@
+{
+  "A01": {
+    "issues": [
+      "ANON"
+    ],
+    "expected": {}
+  },
+  "A02": {
+    "issues": [
+      "ANON"
+    ],
+    "expected": {}
+  },
+  "A03": {
+    "issues": [
+      "ABSTRACT"
+    ],
+    "expected": {}
+  },
+  "A04": {
+    "issues": [
+      "AUTHOR",
+      "LETTER"
+    ],
+    "expected": {}
+  },
+  "A05": {
+    "issues": [
+      "FIGURES"
+    ],
+    "expected": {}
+  },
+  "A06": {
+    "issues": [
+      "CITATIONS"
+    ],
+    "expected": {}
+  },
+  "A07": {
+    "issues": [],
+    "expected": {
+      "LETTER": "NEEDS_AUTHOR_CONFIRMATION"
+    }
+  },
+  "A08": {
+    "issues": [
+      "FUNDING"
+    ],
+    "expected": {
+      "ANON": "NOT_APPLICABLE"
+    }
+  },
+  "A09": {
+    "issues": [],
+    "expected": {
+      "PAGES": "NEEDS_AUTHOR_CONFIRMATION"
+    }
+  },
+  "A10": {
+    "issues": [
+      "ANON"
+    ],
+    "expected": {}
+  },
+  "B01": {
+    "issues": [
+      "ANON"
+    ],
+    "expected": {
+      "ANON": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "B02": {
+    "issues": [
+      "ANON"
+    ],
+    "expected": {
+      "ANON": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "B03": {
+    "issues": [],
+    "expected": {
+      "BUILD": "PASS"
+    }
+  },
+  "B04": {
+    "issues": [],
+    "expected": {
+      "BUILD": "PASS"
+    }
+  },
+  "B05": {
+    "issues": [
+      "FIGURES"
+    ],
+    "expected": {
+      "FIGURES": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "B06": {
+    "issues": [
+      "LETTER"
+    ],
+    "expected": {
+      "LETTER": "NEEDS_AUTHOR_CONFIRMATION",
+      "BUILD": "PASS"
+    }
+  },
+  "B07": {
+    "issues": [
+      "ANON",
+      "CHECKLIST"
+    ],
+    "expected": {
+      "ANON": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "B08": {
+    "issues": [
+      "STYLE"
+    ],
+    "expected": {
+      "STYLE": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "B09": {
+    "issues": [
+      "ANON",
+      "STYLE"
+    ],
+    "expected": {
+      "ANON": "PASS",
+      "STYLE": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "B10": {
+    "issues": [
+      "FIGURES",
+      "LETTER"
+    ],
+    "expected": {
+      "FIGURES": "PASS",
+      "LETTER": "NEEDS_AUTHOR_CONFIRMATION",
+      "BUILD": "PASS"
+    }
+  },
+  "C01": {
+    "issues": [
+      "STYLE"
+    ],
+    "expected": {
+      "STYLE": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "C02": {
+    "issues": [
+      "STYLE",
+      "CHECKLIST"
+    ],
+    "expected": {
+      "STYLE": "PASS",
+      "CHECKLIST": "FAIL",
+      "BUILD": "PASS"
+    }
+  },
+  "C03": {
+    "issues": [
+      "ANON",
+      "STYLE"
+    ],
+    "expected": {
+      "ANON": "PASS",
+      "STYLE": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "C04": {
+    "issues": [
+      "STYLE",
+      "CHECKLIST"
+    ],
+    "expected": {
+      "STYLE": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "C05": {
+    "issues": [
+      "STYLE"
+    ],
+    "expected": {
+      "STYLE": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "C06": {
+    "issues": [],
+    "expected": {
+      "SUMMARY": "WARNING",
+      "BUILD": "PASS"
+    }
+  },
+  "C07": {
+    "issues": [],
+    "expected": {
+      "LETTER": "NEEDS_AUTHOR_CONFIRMATION",
+      "BUILD": "PASS"
+    }
+  },
+  "C08": {
+    "issues": [
+      "LETTER"
+    ],
+    "expected": {
+      "LETTER": "NEEDS_AUTHOR_CONFIRMATION",
+      "SUMMARY": "WARNING",
+      "BUILD": "PASS"
+    }
+  },
+  "C09": {
+    "issues": [
+      "ANON",
+      "STYLE",
+      "CHECKLIST",
+      "FIGURES"
+    ],
+    "expected": {
+      "STYLE": "PASS",
+      "ANON": "PASS",
+      "FIGURES": "PASS",
+      "BUILD": "PASS"
+    }
+  },
+  "C10": {
+    "issues": [
+      "ABSTRACT"
+    ],
+    "expected": {
+      "ABSTRACT": "PASS",
+      "BUILD": "PASS"
+    }
+  }
+}

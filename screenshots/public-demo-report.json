@@ -1,0 +1,237 @@
+{
+  "mode": "browser-demo",
+  "scope": "仅核验公开源码和附件，未联网检索、调用模型或编译 PDF。",
+  "sample": "ledger",
+  "title": "Rolling Forecasts for a Small Inventory Ledger",
+  "stage": "initial",
+  "venue": "neurips",
+  "venue_name": "NeurIPS 2025",
+  "source_url": "https://neurips.cc/Conferences/2025/CallForPapers",
+  "source_sha256": "655d1ad04089843fe7a630ae291c0064afb89a8f54804eac39da0c18d2305cfc",
+  "retrieved_at": "2026-12-11T11:35:38.528747+00:00",
+  "created_at": "2026-12-11T11:52:21.932Z",
+  "files": [
+    "main.tex"
+  ],
+  "changes": [
+    {
+      "file": "main.tex",
+      "line": 3,
+      "before": "\\hypersetup{pdfauthor={Avery Example},pdftitle={Rolling forecasts}}",
+      "after": "\\hypersetup{pdfauthor={},pdftitle={Rolling forecasts}}"
+    },
+    {
+      "file": "main.tex",
+      "line": 5,
+      "before": "\\author{Avery Example}",
+      "after": "\\author{Anonymous Authors}"
+    }
+  ],
+  "previous": [
+    {
+      "rule_id": "ANON",
+      "status": "FAIL",
+      "evidence": "第 3 行的 pdfauthor、第 5 行的作者字段含有署名。"
+    },
+    {
+      "rule_id": "STYLE",
+      "status": "FAIL",
+      "evidence": "未找到 neurips_2025 的样式引用。"
+    },
+    {
+      "rule_id": "PAGES",
+      "status": "UNKNOWN",
+      "evidence": "指南正文上限为 9 页。当前示例没有 PDF。"
+    },
+    {
+      "rule_id": "CHECKLIST",
+      "status": "FAIL",
+      "evidence": "在正文和附件目录中均未找到论文检查清单。"
+    },
+    {
+      "rule_id": "FUNDING",
+      "status": "NOT_APPLICABLE",
+      "evidence": "当前投稿阶段不适用此条款。"
+    }
+  ],
+  "rules": [
+    {
+      "rule_id": "ANON",
+      "requirement": "匿名与作者信息",
+      "verification_tool": "check_anonymity",
+      "submission_stage": [
+        "initial",
+        "revision"
+      ],
+      "manuscript_type": "research",
+      "mandatory": true,
+      "source_url": "https://neurips.cc/Conferences/2025/CallForPapers",
+      "source_excerpt": "All submissions must be anonymized",
+      "retrieved_at": "2026-12-11T11:35:38.528747+00:00",
+      "parameters": {},
+      "status": "UNKNOWN",
+      "evidence": "源码作者字段未见实名。这里没有编译后的 PDF。",
+      "lines": [
+        5,
+        3
+      ],
+      "file": "main.tex",
+      "action": "请复核 PDF 首页、元数据、致谢和自引。"
+    },
+    {
+      "rule_id": "STYLE",
+      "requirement": "会议样式",
+      "verification_tool": "inspect_latex",
+      "submission_stage": [
+        "initial",
+        "revision",
+        "final"
+      ],
+      "manuscript_type": "research",
+      "mandatory": true,
+      "source_url": "https://neurips.cc/Conferences/2025/CallForPapers",
+      "source_excerpt": "You must format your submission using the NeurIPS 2025 LaTeX style file",
+      "retrieved_at": "2026-12-11T11:35:38.528747+00:00",
+      "parameters": {
+        "style": "neurips_2025"
+      },
+      "status": "FAIL",
+      "evidence": "未找到 neurips_2025 的样式引用。",
+      "lines": [
+        1,
+        2
+      ],
+      "file": "main.tex",
+      "action": "请使用目标年份的官方样式，并在本地复编译。"
+    },
+    {
+      "rule_id": "PAGES",
+      "requirement": "初投稿正文页数",
+      "verification_tool": "count_pages",
+      "submission_stage": [
+        "initial"
+      ],
+      "manuscript_type": "research",
+      "mandatory": true,
+      "source_url": "https://neurips.cc/Conferences/2025/CallForPapers",
+      "source_excerpt": "main text of a submitted paper is limited to nine content pages",
+      "retrieved_at": "2026-12-11T11:35:38.528747+00:00",
+      "parameters": {
+        "max_pages": 9
+      },
+      "status": "UNKNOWN",
+      "evidence": "指南正文上限为 9 页。当前示例没有 PDF。",
+      "lines": [],
+      "file": "main.tex",
+      "action": "请对照官方指南划分正文与附录后计页。"
+    },
+    {
+      "rule_id": "CHECKLIST",
+      "requirement": "论文检查清单",
+      "verification_tool": "check_required_attachments",
+      "submission_stage": [
+        "initial"
+      ],
+      "manuscript_type": "research",
+      "mandatory": true,
+      "source_url": "https://neurips.cc/Conferences/2025/CallForPapers",
+      "source_excerpt": "authors are required to complete a paper checklist",
+      "retrieved_at": "2026-12-11T11:35:38.528747+00:00",
+      "parameters": {},
+      "status": "FAIL",
+      "evidence": "在正文和附件目录中均未找到论文检查清单。",
+      "lines": [],
+      "file": "main.tex",
+      "action": "请在官方模板中逐项填写清单。"
+    },
+    {
+      "rule_id": "FUNDING",
+      "requirement": "基金披露",
+      "verification_tool": "inspect_latex",
+      "submission_stage": [
+        "final"
+      ],
+      "manuscript_type": "research",
+      "mandatory": true,
+      "source_url": "https://neurips.cc/Conferences/2025/CallForPapers",
+      "source_excerpt": "All camera-ready papers must include a funding disclosure",
+      "retrieved_at": "2026-12-11T11:35:38.528747+00:00",
+      "parameters": {},
+      "status": "NOT_APPLICABLE",
+      "evidence": "当前投稿阶段不适用此条款。",
+      "lines": [],
+      "file": "main.tex",
+      "action": "切换阶段后将重新判定。"
+    }
+  ],
+  "counts": {
+    "UNKNOWN": 2,
+    "FAIL": 2,
+    "NOT_APPLICABLE": 1
+  },
+  "events": [
+    {
+      "tool": "read_snapshot",
+      "label": "读取指南快照",
+      "at": "2026-12-11T11:52:21.931Z",
+      "ms": 0,
+      "message": "NeurIPS 2025，5 条英文摘录"
+    },
+    {
+      "tool": "extract_submission_rules",
+      "label": "提取规则",
+      "at": "2026-12-11T11:52:21.931Z",
+      "ms": 0.2,
+      "message": "初次投稿，识别 5 条"
+    },
+    {
+      "tool": "inspect_latex",
+      "label": "读取示例工程",
+      "at": "2026-12-11T11:52:21.931Z",
+      "ms": 0,
+      "message": "main.tex"
+    },
+    {
+      "tool": "anonymize",
+      "label": "清理示例署名",
+      "at": "2026-12-11T11:52:21.931Z",
+      "ms": 0.2,
+      "message": "工作副本修改 2 行。原稿保持不变。"
+    },
+    {
+      "tool": "check_anonymity",
+      "label": "匿名与作者信息",
+      "at": "2026-12-11T11:52:21.931Z",
+      "ms": 0.1,
+      "message": "未知。源码作者字段未见实名。这里没有编译后的 PDF。"
+    },
+    {
+      "tool": "inspect_latex",
+      "label": "会议样式",
+      "at": "2026-12-11T11:52:21.932Z",
+      "ms": 0,
+      "message": "未通过。未找到 neurips_2025 的样式引用。"
+    },
+    {
+      "tool": "count_pages",
+      "label": "初投稿正文页数",
+      "at": "2026-12-11T11:52:21.932Z",
+      "ms": 0,
+      "message": "未知。指南正文上限为 9 页。当前示例没有 PDF。"
+    },
+    {
+      "tool": "check_required_attachments",
+      "label": "论文检查清单",
+      "at": "2026-12-11T11:52:21.932Z",
+      "ms": 0,
+      "message": "未通过。在正文和附件目录中均未找到论文检查清单。"
+    },
+    {
+      "tool": "generate_manifest",
+      "label": "汇总核验结果",
+      "at": "2026-12-11T11:52:21.932Z",
+      "ms": 0,
+      "message": "未知 2，未通过 2，不适用 1"
+    }
+  ]
+}

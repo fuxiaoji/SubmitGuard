@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="568" viewBox="0 0 1160 568" role="img" aria-labelledby="title desc">
+<title id="title">Figure 1. Overview of SubmitGuard's Rule-to-Action Framework</title><desc id="desc">跨指南示意。先取得论文及官方指南，生成带有出处的规则，再分别查找文件证据，执行并复核安全操作。无法核实的项目由作者确认。</desc>
+<defs>
+<marker id="m0" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#72859A"/></marker>
+<marker id="m1" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#355C85"/></marker>
+<marker id="m2" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#634887"/></marker>
+<marker id="m3" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#17665F"/></marker>
+<marker id="m4" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#90521F"/></marker>
+<marker id="m5" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#276143"/></marker>
+<marker id="m6" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#9A3D43"/></marker>
+<marker id="m7" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#243246"/></marker>
+</defs>
+<rect x="0" y="0" width="1160" height="568" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="2" y="2" width="201" height="564" rx="14" fill="#FBFCFE" stroke="#C6D1DE" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="3" y="3" width="199" height="79" rx="13" fill="#DCE6F1" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="3" y="59" width="199" height="23" rx="0" fill="#DCE6F1" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="102.5" y="35" text-anchor="middle" fill="#355C85" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="25" font-weight="700">(a) 获取材料</text>
+<text x="102.5" y="64" text-anchor="middle" fill="#355C85" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="19" font-weight="700">Acquire</text>
+<rect x="216" y="2" width="237" height="564" rx="14" fill="#FBFCFE" stroke="#C6D1DE" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="217" y="3" width="235" height="79" rx="13" fill="#E7E1F3" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="217" y="59" width="235" height="23" rx="0" fill="#E7E1F3" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="334.5" y="35" text-anchor="middle" fill="#634887" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="25" font-weight="700">(b) 编译规则</text>
+<text x="334.5" y="64" text-anchor="middle" fill="#634887" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="19" font-weight="700">Compile · DRC</text>
+<rect x="466" y="2" width="398" height="564" rx="14" fill="#FBFCFE" stroke="#C6D1DE" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="467" y="3" width="396" height="79" rx="13" fill="#DCEDEB" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="467" y="59" width="396" height="23" rx="0" fill="#DCEDEB" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="665.0" y="35" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="25" font-weight="700">(c) 关联证据与操作</text>
+<text x="665.0" y="64" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="19" font-weight="700">Ground &amp; Act · ELAG</text>
+<rect x="877" y="2" width="281" height="564" rx="14" fill="#FBFCFE" stroke="#C6D1DE" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="878" y="3" width="279" height="79" rx="13" fill="#F3E5D2" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="878" y="59" width="279" height="23" rx="0" fill="#F3E5D2" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1017.5" y="35" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="25" font-weight="700">(d) 执行与复核</text>
+<text x="1017.5" y="64" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="19" font-weight="700">Verify &amp; Deliver · EVR</text>
+<circle cx="209" cy="43" r="12" fill="#FFFFFF" stroke="#ABBAC9" stroke-width="1.3"/>
+<path d="M202 43 L216 43" fill="none" stroke="#243246" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m7)"/>
+<circle cx="459" cy="43" r="12" fill="#FFFFFF" stroke="#ABBAC9" stroke-width="1.3"/>
+<path d="M452 43 L466 43" fill="none" stroke="#243246" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m7)"/>
+<circle cx="870" cy="43" r="12" fill="#FFFFFF" stroke="#ABBAC9" stroke-width="1.3"/>
+<path d="M863 43 L877 43" fill="none" stroke="#243246" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m7)"/>
+<path d="M37 116 h39 l15 15 v53 h-54Z" fill="#FFFFFF" stroke="#355C85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M76 116 v15 h15" fill="none" stroke="#355C85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M47 138 L68 138" fill="none" stroke="#355C85" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M47 145 L79 145" fill="none" stroke="#355C85" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="31" y="152" width="65" height="25" rx="4" fill="#DCE6F1" stroke="none" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="63.5" y="170.45" text-anchor="middle" fill="#355C85" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="17" font-weight="700">PDF</text>
+<path d="M116 116 h39 l15 15 v53 h-54Z" fill="#FFFFFF" stroke="#355C85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M155 116 v15 h15" fill="none" stroke="#355C85" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M126 138 L147 138" fill="none" stroke="#355C85" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M126 145 L158 145" fill="none" stroke="#355C85" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<rect x="110" y="152" width="65" height="25" rx="4" fill="#DCE6F1" stroke="none" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="142.5" y="170.45" text-anchor="middle" fill="#355C85" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="17" font-weight="700">TeX</text>
+<text x="102" y="221" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="23" font-weight="700">论文与源文件</text>
+<path d="M27 243 L178 243" fill="none" stroke="#BACADA" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="102" y="281" text-anchor="middle" fill="#355C85" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="22" font-weight="700">选择投稿目标</text>
+<path d="M102 294 L102 320" fill="none" stroke="#355C85" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m1)"/>
+<rect x="16" y="332" width="172" height="157" rx="9" fill="#FFFFFF" stroke="#9EB3CA" stroke-width="2" stroke-dasharray="none"/>
+<rect x="17" y="333" width="170" height="24" rx="8" fill="#DCE6F1" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="17" y="344" width="170" height="14" rx="0" fill="#DCE6F1" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<circle cx="29" cy="345" r="3.1" fill="#355C85" stroke="none" stroke-width="0"/>
+<circle cx="42" cy="345" r="3.1" fill="#355C85" stroke="none" stroke-width="0"/>
+<circle cx="55" cy="345" r="3.1" fill="#355C85" stroke="none" stroke-width="0"/>
+<text x="102" y="391" text-anchor="middle" fill="#355C85" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="23" font-weight="700">官方指南</text>
+<text x="102" y="429" text-anchor="middle" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">“Not exceed</text>
+<text x="102" y="455" text-anchor="middle" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">300 words”</text>
+<text x="102" y="531" text-anchor="middle" fill="#355C85" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">PLOS ONE</text>
+<rect x="231" y="104" width="207" height="51" rx="9" fill="#E7E1F3" stroke="none" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="334.5" y="137.55" text-anchor="middle" fill="#634887" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="23" font-weight="700">指南文本提取</text>
+<text x="334" y="185" text-anchor="middle" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="400">匹配条款与参数</text>
+<path d="M334 198 L334 221" fill="none" stroke="#634887" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m2)"/>
+<rect x="230" y="232" width="192" height="72" rx="8" fill="#FFFFFF" stroke="#B8A9D3" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="244" y="261" text-anchor="start" fill="#634887" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="22" font-weight="700">R1   匿名</text>
+<text x="244" y="289" text-anchor="start" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">检查作者字段</text>
+<rect x="238" y="310" width="192" height="72" rx="8" fill="#FFFFFF" stroke="#B8A9D3" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="252" y="339" text-anchor="start" fill="#634887" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="22" font-weight="700">R2   摘要</text>
+<text x="252" y="367" text-anchor="start" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">最多 300 词</text>
+<rect x="246" y="388" width="192" height="72" rx="8" fill="#FFFFFF" stroke="#B8A9D3" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="260" y="417" text-anchor="start" fill="#634887" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="22" font-weight="700">R3   投稿信</text>
+<text x="260" y="445" text-anchor="start" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">单独文件</text>
+<text x="334" y="505" text-anchor="middle" fill="#634887" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">附阶段、原句与来源</text>
+<text x="334" y="533" text-anchor="middle" fill="#634887" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">模型辅助排序</text>
+<text x="504" y="128" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">规则</text>
+<text x="611" y="128" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">文件证据</text>
+<text x="770" y="128" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">工具与结果</text>
+<circle cx="505" cy="196" r="23" fill="#DCEDEB" stroke="#17665F" stroke-width="2"/>
+<text x="505" y="203" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">R1</text>
+<path d="M531 196 L545 196" fill="none" stroke="#17665F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m3)"/>
+<rect x="549" y="155" width="122" height="82" rx="9" fill="#FFFFFF" stroke="#A8C8C3" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="610" y="188" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">main.tex</text>
+<text x="610" y="217" text-anchor="middle" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">作者字段</text>
+<path d="M675 196 L694 196" fill="none" stroke="#17665F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m3)"/>
+<rect x="698" y="155" width="148" height="82" rx="9" fill="#DCEDEB" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="772" y="188" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">匿名检查</text>
+<text x="772" y="217" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">定位署名</text>
+<circle cx="505" cy="300" r="23" fill="#DCEDEB" stroke="#17665F" stroke-width="2"/>
+<text x="505" y="307" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">R2</text>
+<path d="M531 300 L545 300" fill="none" stroke="#17665F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m3)"/>
+<rect x="549" y="259" width="122" height="82" rx="9" fill="#FFFFFF" stroke="#A8C8C3" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="610" y="292" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">摘要段落</text>
+<text x="610" y="321" text-anchor="middle" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">英文词项</text>
+<path d="M675 300 L694 300" fill="none" stroke="#17665F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m3)"/>
+<rect x="698" y="259" width="148" height="82" rx="9" fill="#DCEDEB" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="772" y="292" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">统计词数</text>
+<text x="772" y="321" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">对照上限</text>
+<circle cx="505" cy="404" r="23" fill="#DCEDEB" stroke="#17665F" stroke-width="2"/>
+<text x="505" y="411" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">R3</text>
+<path d="M531 404 L545 404" fill="none" stroke="#17665F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m3)"/>
+<rect x="549" y="363" width="122" height="82" rx="9" fill="#FFFFFF" stroke="#A8C8C3" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="610" y="396" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">文件目录</text>
+<text x="610" y="425" text-anchor="middle" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">附件列表</text>
+<path d="M675 404 L694 404" fill="none" stroke="#17665F" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m3)"/>
+<rect x="698" y="363" width="148" height="82" rx="9" fill="#DCEDEB" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="772" y="396" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">查找投稿信</text>
+<text x="772" y="425" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">缺失则标记</text>
+<path d="M493 475 L837 475" fill="none" stroke="#BED3D0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="665" y="506" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">按规则保存证据和处理结果</text>
+<text x="665" y="536" text-anchor="middle" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="19" font-weight="400">示例取自不同投稿指南</text>
+<rect x="896" y="105" width="190" height="55" rx="9" fill="#F3E5D2" stroke="none" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="991.0" y="140.55" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="23" font-weight="700">制订修复计划</text>
+<rect x="896" y="200" width="190" height="55" rx="9" fill="#F3E5D2" stroke="none" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="991.0" y="235.55" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="23" font-weight="700">修改工程副本</text>
+<rect x="896" y="295" width="190" height="55" rx="9" fill="#DDEBDD" stroke="none" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="991.0" y="330.55" text-anchor="middle" fill="#276143" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="23" font-weight="700">编译与复检</text>
+<path d="M991 161 L991 195" fill="none" stroke="#90521F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m4)"/>
+<path d="M991 256 L991 290" fill="none" stroke="#90521F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m4)"/>
+<path d="M1087 322 H1137 V133 H1090" fill="none" stroke="#90521F" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#m4)"/>
+<rect x="1100" y="169" width="46" height="119" rx="3" fill="#FBFCFE" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="1123" y="196" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">失</text>
+<text x="1123" y="221" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">败</text>
+<text x="1123" y="246" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">重</text>
+<text x="1123" y="271" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">试</text>
+<path d="M991 352 L991 387" fill="none" stroke="#276143" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m5)"/>
+<rect x="895" y="394" width="245" height="152" rx="11" fill="#DDEBDD" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<path d="M911 414 h16 l7 7 h32 v30 h-55Z" fill="#FFFFFF" stroke="#276143" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M911 427 h58 l-4 25 h-54Z" fill="#DDEBDD" stroke="#276143" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<text x="1049" y="445" text-anchor="middle" fill="#276143" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="24" font-weight="700">文件交付</text>
+<text x="1017" y="489" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="400">源码与核验报告</text>
+<text x="1017" y="521" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="400">列出待确认事项</text>
+</svg>

@@ -1,0 +1,11 @@
+*.py text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.bat text eol=crlf
+*.tex text eol=lf
+*.log -text
+*.jsonl -text
+*.csv -text
+*.pdf binary
+*.png binary
+*.woff2 binary

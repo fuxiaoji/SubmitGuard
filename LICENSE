@@ -1,0 +1,14 @@
+SubmitGuard — source notice
+
+Copyright (c) 2026 SubmitGuard contributors. All rights reserved.
+
+The repository is publicly viewable for review and reproducibility. No general
+open-source or commercial redistribution license has been selected by the
+project owner. Platform terms and any rights otherwise available remain
+unaffected. Contact the repository owner for permissions beyond those terms.
+
+Third-party materials remain the property of their respective authors.
+The bundled Manrope font is accompanied by its SIL Open Font License.
+Publisher excerpts are attributed in rules/*.json. Conference styles are
+retrieved from their original distributions at run time. Dependencies are
+subject to their respective licenses.

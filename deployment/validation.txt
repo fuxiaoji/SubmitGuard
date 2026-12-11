@@ -1,0 +1,19 @@
+2026-12-11 · Windows · SubmitGuard
+
+> docker compose up --build
+The term 'docker' is not recognized as a name of a cmdlet, function, script file, or executable program.
+
+> docker-compose.exe version
+Docker Compose version v5.8.1
+Official binary SHA256 7a0e8c884521adfb5dbf7c6250f89172cd7f5cb68ce284c401cc3fe1a116f988
+
+> docker-compose.exe config --quiet
+Config exit 0
+
+> docker-compose.exe up --build --detach
+failed to connect to the docker API at npipe:////./pipe/docker_engine; check if the path is correct and if the daemon is running: open //./pipe/docker_engine: The system cannot find the file specified.
+
+GitHub remote response to publishing the optional Compose workflow
+[remote rejected] main -> main (refusing to allow an OAuth App to create or update workflow `.github/workflows/compose.yml` without `workflow` scope)
+
+The optional workflow was retained as a non-running deployment template. The static gh-pages build and public HTTPS website are independent of this failure.

@@ -92,6 +92,7 @@ export function NewTask({route, config, prefs, setPrefs}: Controls & {route:stri
       <details className="options-fold"><summary><Settings2 size={16}/>运行设置<span>{providers[prefs.provider]||prefs.provider} · {prefs.refresh?'在线刷新':'指南快照'}</span><ChevronDown size={15}/></summary>
        <Options config={config} prefs={prefs} setPrefs={setPrefs}/>
       </details>
+      {file && /\.pdf$/i.test(file.name) && mode!=='audit' && <p className="pdf-info">单独上传 PDF 只能核对可读取的证据。如需修改源码或切换模板，请上传 TeX 或完整工程。</p>}
       {error && <ErrorNote text={error}/>}
       <div className="between run-row"><p className="subtle"><LockKeyhole size={14}/> 保留原件，任务在副本中执行</p>
         <button type="submit" data-testid="run-task" className="btn primary" disabled={busy || (!sample&&!file)}>{busy?<><LoaderCircle className="spin" size={16}/>提交中</>:<>{mode==='audit'?'开始核验':mode==='migrate'?'开始迁移':'开始修复'}<ArrowRight size={16}/></>}</button>

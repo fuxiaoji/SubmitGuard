@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="564" viewBox="0 0 1160 564" role="img" aria-labelledby="title desc">
+<title id="title">Figure 3. Execute–Verify–Repair Loop</title><desc id="desc">ICLR 样例的受限编译过程。第 1 轮报错，补入 amsmath 后第 2 轮生成一页 PDF。</desc>
+<defs>
+<marker id="m0" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#72859A"/></marker>
+<marker id="m1" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#355C85"/></marker>
+<marker id="m2" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#634887"/></marker>
+<marker id="m3" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#17665F"/></marker>
+<marker id="m4" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#90521F"/></marker>
+<marker id="m5" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#276143"/></marker>
+<marker id="m6" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#9A3D43"/></marker>
+<marker id="m7" markerWidth="9" markerHeight="9" refX="7.2" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4.5 L0 9Z" fill="#243246"/></marker>
+</defs>
+<rect x="0" y="0" width="1160" height="564" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<rect x="2" y="2" width="575" height="560" rx="14" fill="#FAFCFE" stroke="#BACBD9" stroke-width="1.7" stroke-dasharray="none"/>
+<rect x="594" y="2" width="564" height="560" rx="14" fill="#FFFFFF" stroke="#BACBD9" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="27" y="45" text-anchor="start" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="26" font-weight="700">(a) 任务状态与反馈</text>
+<text x="619" y="45" text-anchor="start" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="26" font-weight="700">(b) ICLR 2026 编译记录</text>
+<path d="M26 66 L552 66" fill="none" stroke="#BACBD9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M617 66 L1136 66" fill="none" stroke="#BACBD9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M372 122 Q467 121 477 189" fill="none" stroke="#90521F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m4)"/>
+<path d="M477 267 Q474 329 425 355" fill="none" stroke="#17665F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m3)"/>
+<path d="M321 396 L252 396" fill="none" stroke="#276143" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m5)"/>
+<path d="M143 355 Q91 323 94 268" fill="none" stroke="#90521F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#m4)"/>
+<path d="M94 187 Q97 121 202 122" fill="none" stroke="#634887" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5" marker-end="url(#m2)"/>
+<rect x="205" y="87" width="170" height="73" rx="11" fill="#DCE6F1" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="290" y="116" text-anchor="middle" fill="#355C85" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">1   Plan</text>
+<text x="290" y="144" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">确定修复范围</text>
+<rect x="391" y="192" width="170" height="73" rx="11" fill="#F3E5D2" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="476" y="221" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">2   Execute</text>
+<text x="476" y="249" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">运行编译器</text>
+<rect x="323" y="359" width="170" height="73" rx="11" fill="#DCEDEB" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="408" y="388" text-anchor="middle" fill="#17665F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">3   Observe</text>
+<text x="408" y="416" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">读取日志</text>
+<rect x="77" y="359" width="170" height="73" rx="11" fill="#DDEBDD" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="162" y="388" text-anchor="middle" fill="#276143" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">4   Verify</text>
+<text x="162" y="416" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">核对输出</text>
+<rect x="12" y="192" width="170" height="73" rx="11" fill="#E7E1F3" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="97" y="221" text-anchor="middle" fill="#634887" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="21" font-weight="700">5   Repair</text>
+<text x="97" y="249" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">补入宏包</text>
+<circle cx="286" cy="258" r="83" fill="#FFFFFF" stroke="#ACC0D1" stroke-width="2.2"/>
+<text x="286" y="234" text-anchor="middle" fill="#243246" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="22" font-weight="700">当前任务</text>
+<text x="286" y="267" text-anchor="middle" fill="#355C85" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="700">main.tex</text>
+<text x="286" y="298" text-anchor="middle" fill="#44596F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="400">工作副本</text>
+<path d="M162 434 L162 478" fill="none" stroke="#276143" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m5)"/>
+<rect x="47" y="483" width="230" height="53" rx="9" fill="#DDEBDD" stroke="none" stroke-width="1.7" stroke-dasharray="none"/>
+<text x="162.0" y="517.2" text-anchor="middle" fill="#276143" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="22" font-weight="700">成功后交付文件</text>
+<text x="416" y="493" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">虚线表示失败后</text>
+<text x="416" y="523" text-anchor="middle" fill="#90521F" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="20" font-weight="700">调整计划并重试</text>
+<circle cx="628" cy="114" r="7" fill="#9A3D43" stroke="none" stroke-width="0"/>
+<circle cx="628" cy="269" r="7" fill="#634887" stroke="none" stroke-width="0"/>
+<circle cx="628" cy="411" r="7" fill="#276143" stroke="none" stroke-width="0"/>
+<path d="M628 132 L628 248" fill="none" stroke="#72859A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m0)"/>
+<path d="M628 286 L628 392" fill="none" stroke="#72859A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none" marker-end="url(#m0)"/>
+<text x="649" y="122" text-anchor="start" fill="#9A3D43" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="23" font-weight="700">第 1 轮    未生成 PDF</text>
+<rect x="648" y="142" width="489" height="95" rx="8" fill="#FBF0F0" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="663" y="179" text-anchor="start" fill="#9A3D43" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="18.5" font-weight="400">./main.tex:20: Undefined control sequence.</text>
+<text x="663" y="211" text-anchor="start" fill="#9A3D43" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="19" font-weight="400">l.20 \text</text>
+<text x="649" y="277" text-anchor="start" fill="#634887" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="23" font-weight="700">定位命令    只修改导言区</text>
+<rect x="648" y="297" width="489" height="74" rx="8" fill="#F1EDF8" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="664" y="343" text-anchor="start" fill="#634887" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="23" font-weight="700">+ \usepackage{amsmath}</text>
+<text x="649" y="419" text-anchor="start" fill="#276143" font-family="Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif" font-size="23" font-weight="700">第 2 轮    成功生成 1 页 PDF</text>
+<rect x="648" y="439" width="489" height="98" rx="8" fill="#EDF5EF" stroke="none" stroke-width="1.6" stroke-dasharray="none"/>
+<text x="664" y="477" text-anchor="start" fill="#276143" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="400">Output written on main.pdf</text>
+<text x="664" y="511" text-anchor="start" fill="#276143" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="400">(1 page, 61782 bytes).</text>
+</svg>

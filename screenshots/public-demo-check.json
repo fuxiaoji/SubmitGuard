@@ -1,0 +1,280 @@
+{
+  "url": "https://fuxiaoji.github.io/SubmitGuard/",
+  "title": "投稿核验 · SubmitGuard 公开演示",
+  "checked_at": "2026-12-11T11:52:28.116Z",
+  "runtime": "Playwright / Microsoft Edge 158.0.4370.61",
+  "http_status_by_url": {
+    "https://fuxiaoji.github.io/SubmitGuard/": 200,
+    "https://fuxiaoji.github.io/SubmitGuard/styles.css": 200,
+    "https://fuxiaoji.github.io/SubmitGuard/mark.svg": 200,
+    "https://fuxiaoji.github.io/SubmitGuard/audit.js": 200,
+    "https://fuxiaoji.github.io/SubmitGuard/snapshots.js": 200,
+    "https://fuxiaoji.github.io/SubmitGuard/app.js": 200,
+    "https://fuxiaoji.github.io/SubmitGuard/manrope.woff2": 200
+  },
+  "screen": {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "over": []
+  },
+  "screenshot_sha256": "536413730d7fcbef1c973950f617be492f0b833cdb3d1992274d4f0b7144226e",
+  "uncaught_errors": [],
+  "downloaded_reports": 24,
+  "all_match_local_results": true,
+  "scope": "Browser demo. Public fixtures and cached excerpts. Does not compile PDFs, accept uploads, fetch guidelines live or call models.",
+  "anonymity_recheck": {
+    "file": "public-demo-report.json",
+    "suggested_name": "SubmitGuard-ledger-neurips-initial.json",
+    "sha256": "cdd68663dd20571389cba98ad62c69f8fcf6aa0e3e3fbfb655b08ab16ad313b9",
+    "edited_lines": [
+      3,
+      5
+    ],
+    "before": "FAIL",
+    "after": "UNKNOWN"
+  },
+  "reports": [
+    {
+      "name": "SubmitGuard-ledger-neurips-initial.json",
+      "sha256": "6047bec920828717951625b4f0e3c0d14a165214929f502c3c609d5484f972b8",
+      "events": 8,
+      "counts": {
+        "FAIL": 3,
+        "UNKNOWN": 1,
+        "NOT_APPLICABLE": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-neurips-revision.json",
+      "sha256": "326d0a6baef516a8771981653663b1e2131a35576d634f9fe78e62406ca171a7",
+      "events": 6,
+      "counts": {
+        "FAIL": 2,
+        "NOT_APPLICABLE": 3
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-neurips-final.json",
+      "sha256": "3ea9d430438037235be2b28ac4999bbca3554fa8d228bc2383e076a572b09e09",
+      "events": 6,
+      "counts": {
+        "NOT_APPLICABLE": 3,
+        "FAIL": 1,
+        "NEEDS_AUTHOR_CONFIRMATION": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-iclr-initial.json",
+      "sha256": "e926eb0b660252b994956a8b96ca222332329dfc66a203658cb3159fed3188b1",
+      "events": 8,
+      "counts": {
+        "FAIL": 2,
+        "UNKNOWN": 1,
+        "NOT_APPLICABLE": 1,
+        "WARNING": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-iclr-revision.json",
+      "sha256": "e0b02b995361d32e16aea7208240e59277ef7828263e4513a2820da246dbe006",
+      "events": 8,
+      "counts": {
+        "FAIL": 2,
+        "NOT_APPLICABLE": 1,
+        "UNKNOWN": 1,
+        "WARNING": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-iclr-final.json",
+      "sha256": "caf21775c206a1e144c43c8e3da1547c6a098e3bd4d359c36d1d68f949213e8a",
+      "events": 7,
+      "counts": {
+        "NOT_APPLICABLE": 2,
+        "FAIL": 1,
+        "UNKNOWN": 1,
+        "WARNING": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-plosone-initial.json",
+      "sha256": "f4caa02fd56bfe08e1867c82b2a3783896bf94570d746f08639ba8755fe3ce48",
+      "events": 7,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-plosone-revision.json",
+      "sha256": "45e728e9dd205a31658395a877107dc2b41428f990ef55ae6e844934e7254a80",
+      "events": 7,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-plosone-final.json",
+      "sha256": "00f5153cde4e536ecef67c7d9bad2d3f2b1efd78b986a729de3be0f7fac4b829",
+      "events": 6,
+      "counts": {
+        "PASS": 2,
+        "NOT_APPLICABLE": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-ploscomp-initial.json",
+      "sha256": "085525d8672409c404539d5013faa4dfbb4ea02a3a6858bda8f19f58c0fba6dc",
+      "events": 8,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 1,
+        "WARNING": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-ploscomp-revision.json",
+      "sha256": "877377c7cd6f2b427d230e45fffcf3f003cf8faa53c99f706539c53e92893f18",
+      "events": 8,
+      "counts": {
+        "PASS": 2,
+        "FAIL": 1,
+        "WARNING": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-ledger-ploscomp-final.json",
+      "sha256": "36c9403024818532c6e4a85825c6749f243fa2aac28157ad634e0b6a5ebe2bb0",
+      "events": 7,
+      "counts": {
+        "PASS": 2,
+        "NOT_APPLICABLE": 1,
+        "WARNING": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-neurips-initial.json",
+      "sha256": "33957b783fdd82ff4c0a2b74e5527b91c23ebdcee2394a21545fff751f79839f",
+      "events": 8,
+      "counts": {
+        "UNKNOWN": 2,
+        "FAIL": 2,
+        "NOT_APPLICABLE": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-neurips-revision.json",
+      "sha256": "f6c3faac25ade715f4c2832759a38d2020755f20d408820af4b8a64d4c044a5f",
+      "events": 6,
+      "counts": {
+        "UNKNOWN": 1,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 3
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-neurips-final.json",
+      "sha256": "2a22a2287743c43019a29a9b19d1278f471894d454b60e78ffa5d9f6458711f8",
+      "events": 6,
+      "counts": {
+        "NOT_APPLICABLE": 3,
+        "FAIL": 1,
+        "NEEDS_AUTHOR_CONFIRMATION": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-iclr-initial.json",
+      "sha256": "8a572a7f15bfccdbb1a37b073cb4f2ae4bd110d760fdfd2721529c0330695fa1",
+      "events": 8,
+      "counts": {
+        "UNKNOWN": 2,
+        "PASS": 2,
+        "NOT_APPLICABLE": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-iclr-revision.json",
+      "sha256": "b14d8721959023afa47afba51bc9a441188c3252a76e86cc0a8d1cf37f5c88a5",
+      "events": 8,
+      "counts": {
+        "UNKNOWN": 2,
+        "PASS": 2,
+        "NOT_APPLICABLE": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-iclr-final.json",
+      "sha256": "ad0350f57206f704e6d11039f72bdfc643b6cb81925ab0cccbce9d4e26bb2743",
+      "events": 7,
+      "counts": {
+        "NOT_APPLICABLE": 2,
+        "PASS": 2,
+        "UNKNOWN": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-plosone-initial.json",
+      "sha256": "a44867a3a27842c69397bad3ff7499de513e80eabfda6b8c302bd412966d9499",
+      "events": 7,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1,
+        "NEEDS_AUTHOR_CONFIRMATION": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-plosone-revision.json",
+      "sha256": "419f231d94eb8b3e9a1da5ceb85e4d8218774fc2d1d555c9f3fa7b4644930054",
+      "events": 7,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1,
+        "NEEDS_AUTHOR_CONFIRMATION": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-plosone-final.json",
+      "sha256": "2dc3b5d8cf5dff5665c1143d5cc689c405054f9b237040eb5c15d8a2b302239c",
+      "events": 6,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-ploscomp-initial.json",
+      "sha256": "4a35f507d4214fabf028303af08a68b4232751a9840bb623fb42c6c6a1ee2065",
+      "events": 8,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1,
+        "NEEDS_AUTHOR_CONFIRMATION": 1,
+        "WARNING": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-ploscomp-revision.json",
+      "sha256": "954129cd85092adb3b1daa69062ccc56d0091cf28a82987983a472506da59d82",
+      "events": 8,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1,
+        "NEEDS_AUTHOR_CONFIRMATION": 1,
+        "WARNING": 1
+      }
+    },
+    {
+      "name": "SubmitGuard-flow-ploscomp-final.json",
+      "sha256": "9e763f8a13c7bb0a17aa279f5589957602d45e0011ffa723391ddc6825825d2c",
+      "events": 7,
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1,
+        "NOT_APPLICABLE": 1,
+        "WARNING": 1
+      }
+    }
+  ]
+}

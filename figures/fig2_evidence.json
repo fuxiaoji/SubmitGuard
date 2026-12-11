@@ -1,0 +1,115 @@
+{
+  "description": "Offline validation of rule examples for figures 1 and 2, independent of the evaluation cohort.",
+  "stage": "initial",
+  "paper_type": "research",
+  "source_snapshots": {
+    "neurips": {
+      "retrieved_at": "2026-12-11T11:35:38.528747+00:00",
+      "url": "https://neurips.cc/Conferences/2025/CallForPapers",
+      "sha256": "655d1ad04089843fe7a630ae291c0064afb89a8f54804eac39da0c18d2305cfc"
+    },
+    "iclr": {
+      "retrieved_at": "2026-12-11T11:35:38.489065+00:00",
+      "url": "https://iclr.cc/Conferences/2026/AuthorGuide",
+      "sha256": "df0ceac8fa1ad517dac2c6c8d123759742fb2a59d059118708374fe9a1bb29aa"
+    },
+    "plosone": {
+      "retrieved_at": "2026-12-11T11:35:38.198576+00:00",
+      "url": "https://journals.plos.org/plosone/s/submission-guidelines",
+      "sha256": "99a886b3758ecdbb28c2c880ae8c2ae90a1276cf9fba4f92e10566e309c943db"
+    },
+    "ploscomp": {
+      "retrieved_at": "2026-12-11T11:35:38.421225+00:00",
+      "url": "https://journals.plos.org/ploscompbiol/s/submission-guidelines",
+      "sha256": "43b7c895acd1ca7d07e61facd921c6c29127d70608d9dd14042db267feadf8f2"
+    }
+  },
+  "pairs": {
+    "neurips -> iclr": [
+      {
+        "rule_id": "ANON",
+        "kind": "Keep",
+        "from": "匿名投稿与作者元数据",
+        "to": "匿名投稿与作者元数据",
+        "files": [
+          "main.tex",
+          "PDF metadata"
+        ]
+      },
+      {
+        "rule_id": "STYLE",
+        "kind": "Modify",
+        "from": "会议官方样式 · neurips_2025",
+        "to": "会议官方样式 · iclr2026_conference",
+        "files": [
+          "main.tex"
+        ]
+      },
+      {
+        "rule_id": "PAGES",
+        "kind": "Keep",
+        "from": "初投稿正文页数 ≤ 9",
+        "to": "初投稿正文页数 ≤ 9",
+        "files": [
+          "PDF"
+        ]
+      },
+      {
+        "rule_id": "CHECKLIST",
+        "kind": "Remove",
+        "from": "论文检查清单",
+        "to": "未提取该条款",
+        "files": [
+          "main.tex"
+        ]
+      },
+      {
+        "rule_id": "REPRO",
+        "kind": "Add",
+        "from": "未提取该条款",
+        "to": "建议附可复现性声明",
+        "files": [
+          "main.tex"
+        ]
+      }
+    ],
+    "plosone -> ploscomp": [
+      {
+        "rule_id": "ABSTRACT",
+        "kind": "Keep",
+        "from": "英文摘要词数 ≤ 300",
+        "to": "英文摘要词数 ≤ 300",
+        "files": [
+          "main.tex"
+        ]
+      },
+      {
+        "rule_id": "AUTHOR",
+        "kind": "Keep",
+        "from": "标题页作者署名",
+        "to": "标题页作者署名",
+        "files": [
+          "main.tex"
+        ]
+      },
+      {
+        "rule_id": "LETTER",
+        "kind": "Keep",
+        "from": "独立投稿信",
+        "to": "独立投稿信",
+        "files": [
+          "cover_letter.docx"
+        ]
+      },
+      {
+        "rule_id": "SUMMARY",
+        "kind": "Add",
+        "from": "未提取该条款",
+        "to": "面向非专业读者的作者摘要 150–200 词",
+        "files": [
+          "main.tex"
+        ]
+      }
+    ]
+  }
+}

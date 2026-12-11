@@ -1,0 +1,107 @@
+{
+  "checks": [
+    "guide, examples, unsupported or empty file, ZIP download/upload, mode, stage, paper type and snapshot controls",
+    "sample audit, guideline excerpt, source evidence, filter reset, child repair, source diff, PDF preview, ZIP and source downloads",
+    "NeurIPS output reused for ICLR, same venue rejection, venue swap, changed files, compiled result in report",
+    "laptop, history, manuscript recall, activity toggle, provider reset, cancel/confirm deletion, network failure and retry",
+    "phone landing, sample, audit evidence, activity and sidebar drawers, migration form"
+  ],
+  "screens": {
+    "home": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": [],
+      "actionBottom": 645
+    },
+    "01-input": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": [],
+      "actionBottom": 616
+    },
+    "02-evidence": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": [],
+      "actionBottom": 156
+    },
+    "03-tools": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    "pdf-preview": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    "04-delivery": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": [],
+      "actionBottom": 424
+    },
+    "migration": {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "broken": []
+    },
+    "laptop-overview": {
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "broken": []
+    },
+    "laptop-input": {
+      "width": 1280,
+      "height": 800,
+      "scrollWidth": 1280,
+      "broken": [],
+      "actionBottom": 699
+    },
+    "mobile-home": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": [],
+      "actionBottom": 453
+    },
+    "mobile-input": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": [],
+      "actionBottom": 663
+    },
+    "mobile-result": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    "mobile-activity": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": []
+    },
+    "mobile-migrate": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "broken": [],
+      "actionBottom": 605
+    }
+  },
+  "errors": [],
+  "version": "158.0.4370.61",
+  "testedAt": "2026-12-11T12:04:15.461Z",
+  "pass": true
+}

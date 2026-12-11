@@ -1,0 +1,15 @@
+{
+  "example": "templates/main.tex • ICLR 2026, initial submission, independent compiler smoke check",
+  "sha256": {
+    "iclr-1.log": "30f8f89519e4753e2609ac8b6bc0d3bb1068657d00526ba64f8ad8f06ecaa6c5",
+    "iclr-2.log": "197abdd0429761096ecf5192f5f77384ef1180207d1acef04016aa8daa755f98"
+  },
+  "input_sha256": "224f14317759d3944d28126d6ae0acda57ebd19e1e15024fb0c99135d7822935",
+  "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex)",
+  "style_line": "(z:/texmf-dist/tex/latex/base/size10.clo)) (./iclr2026_conference.sty",
+  "error": "./main.tex:20: Undefined control sequence.",
+  "context": "l.20  \\text",
+  "command": "\\text",
+  "package_line": "(z:/texmf-dist/tex/latex/amsmath/amsmath.sty",
+  "result": "Output written on main.pdf (1 page, 61782 bytes)."
+}

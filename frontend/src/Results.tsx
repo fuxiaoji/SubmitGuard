@@ -95,7 +95,7 @@ function Preview({file,close}: {file:Artifact;close:()=>void}) {
   const [error,setError]=useState('')
   const [body,setBody]=useState('')
   const panel=useRef<HTMLDivElement>(null)
-  useEffect(()=>{panel.current?.scrollIntoView({block:'start'})},[])
+  useEffect(()=>{panel.current?.scrollIntoView({block:'start'})},[url,body,error])
   const pdf = /\.pdf$/i.test(file.name)
   useEffect(()=>{
     const ctrl=new AbortController()
@@ -163,7 +163,7 @@ export function Results({t,config}: {t:Task;config:Config}) {
       <h1>{t.name || '稿件核验'}</h1><p>{t.source&&t.mode==='migrate'&&<>{venueName(config,t.source)} <ArrowRight size={14}/> </>}{venueName(config,t.venue)}</p>
     </div>
     {done && t.mode==='audit' && <button data-testid="repair-task" className="btn primary" onClick={repair} disabled={busy}>{busy?<LoaderCircle className="spin" size={16}/>:<WandSparkles size={16}/>}自动修复</button>}
-    {done && t.mode!=='audit' && <button className="btn primary" onClick={()=>setTab('delivery')}><PackageCheck size={16}/>查看交付</button>}
+    {done && t.mode!=='audit' && <button className="btn primary" onClick={()=>{setTab('delivery');requestAnimationFrame(()=>document.querySelector('.files')?.scrollIntoView({block:'nearest'}))}}><PackageCheck size={16}/>查看交付</button>}
     </div>
     {error&&<ErrorNote text={error}/>}
     {t.state==='ERROR'&&<ErrorNote text={t.error||'任务执行失败，请检查工具活动。'}/>}
