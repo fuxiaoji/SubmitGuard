@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{hyperref}
+\hypersetup{pdfauthor={Avery Example},pdftitle={Rolling forecasts}}
+\title{Rolling Forecasts for a Small Inventory Ledger}
+\author{Avery Example}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare two transparent forecasts on a constructed inventory ledger.
+A rolling average smooths demand but responds slowly after a change.
+The example illustrates how a forecast affects the number of units ordered.
+\end{abstract}
+\section{A reproducible calculation}
+Consider the illustrative demand sequence $4,6,8,6$. A three-period
+average forecasts six units for the fourth period. The last observation
+predicts eight units instead. The two absolute errors are zero and two.
+\[
+ \text{forecast} = (4+6+8)/3 = 6.
+\]
+\section{Scope}
+This four-period example is constructed for software testing.
+It cannot establish that either method generalizes to other stores.
+\end{document}

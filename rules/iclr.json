@@ -1,0 +1,13 @@
+{
+  "venue": "iclr",
+  "url": "https://iclr.cc/Conferences/2026/AuthorGuide",
+  "retrieved_at": "2026-12-11T11:35:38.489065+00:00",
+  "sha256": "df0ceac8fa1ad517dac2c6c8d123759742fb2a59d059118708374fe9a1bb29aa",
+  "excerpts": [
+    "all submitted papers should be anonymous",
+    "main text should be 9 pages",
+    "During the discussion/rebuttal phase and for the camera ready, the page limit will be increased to 10 pages",
+    "To prepare your submission to ICLR 2026, please use the LaTeX style files",
+    "Authors are strongly encouraged to include a paragraph-long Reproducibility Statement"
+  ]
+}

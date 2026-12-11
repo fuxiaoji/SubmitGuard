@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在浏览器内运行投稿核验，查看官方指南摘录、示例源码及检查证据，下载核验报告。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>投稿核验 · SubmitGuard 公开演示</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./snapshots.js" defer></script>
+  <script src="./audit.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap row">
+      <div class="brand"><img alt="" src="./mark.svg" width="32" height="34">SubmitGuard<span>公开演示</span></div>
+      <nav><button id="help">使用说明</button>
+        <a href="https://github.com/fuxiaoji/SubmitGuard" rel="noreferrer" target="_blank">GitHub<svg viewBox="0 0 24 24"><path d="m6 18 12-12M7 6h11v11"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row heading">
+      <div>
+        <h1>投稿核验</h1>
+        <p>对照官方指南摘录，检查示例稿件的源码与附件。</p>
+      </div>
+      <button class="button" id="download" disabled><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载报告</button>
+    </div>
+    <form id="config">
+      <label>示例论文<select id="sample"></select></label>
+      <label>目标期刊或会议<select id="venue"></select></label>
+      <label>投稿阶段<select id="stage"><option value="initial">初次投稿</option><option value="revision">返修</option><option value="final">终稿</option></select></label>
+      <button class="button primary" id="run" type="submit"><svg viewBox="0 0 24 24"><path d="M5 11a7 7 0 1 1 7 7 7 7 0 0 1-7-7Zm12 5 5 5M9 11l2 2 4-4"/></svg>运行核验</button>
+    </form>
+    <noscript>请启用 JavaScript 运行浏览器内核验。</noscript>
+    <p id="error" role="alert" hidden></p>
+    <div class="grid">
+      <section id="results" class="panel" aria-labelledby="resultTitle">
+        <div class="panel-title row">
+          <h2 id="resultTitle">核验结果</h2>
+          <span id="summary" role="status"></span>
+        </div>
+        <div id="rules"></div>
+        <div class="source-ref row"><span id="sourceDate"></span>
+          <a id="guideLink" rel="noreferrer" target="_blank">查看官方指南<svg viewBox="0 0 24 24"><path d="m6 18 12-12M7 6h11v11"/></svg></a>
+        </div>
+      </section>
+      <section class="panel inspector" aria-label="文件与运行信息">
+        <div class="tabs">
+          <button id="show-source" aria-pressed="true" aria-controls="source">
+            <svg viewBox="0 0 24 24"><path d="M14 3H5v18h14V8Zm0 0v5h5M9 13h6m-6 4h4"/></svg>稿件文件
+          </button>
+          <button id="show-log" aria-pressed="false" aria-controls="log">
+            <svg viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>执行记录
+          </button>
+        </div>
+        <div id="source">
+          <div class="tools row">
+            <select id="file" aria-label="查看文件"></select>
+            <button id="saveFile" class="text"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载文件</button>
+          </div>
+          <div id="code" tabindex="0" aria-label="示例文件内容"></div>
+          <div id="changebar" class="row" hidden><span>已修改工作副本</span><button id="undo" class="text">恢复原稿</button></div>
+        </div>
+        <ol id="log" hidden aria-label="工具执行记录"></ol>
+      </section>
+    </div>
+    <footer><svg viewBox="0 0 24 24"><path d="M5 10h14v11H5Zm3 0V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+      <p>仅在浏览器内处理公开示例和已保存的指南摘录。公开版不上传文件、不调用模型，也不编译或检查 PDF。<a href="https://github.com/fuxiaoji/SubmitGuard#readme" rel="noreferrer" target="_blank">安装本地版</a></p>
+    </footer>
+  </main>
+  <dialog id="instructions">
+    <div class="row"><h2>使用说明</h2><button id="close" aria-label="关闭说明"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+    <p>页面打开时会核验一篇示例稿。更换论文、目标或阶段后，浏览器会重新计算。选择“运行核验”可以重复执行。</p>
+    <p>展开一条结果，查看英文摘录、文件位置和处理建议。若发现作者字段，可在示例副本中清除署名并复核。这项操作不会处理正文中的间接身份线索和 PDF 元数据。</p>
+    <p>“下载报告”导出本轮 JSON，包含规则参数、来源、检查结果、修改记录和工具耗时。“下载文件”保存当前查看的文件。</p>
+    <p>本演示只覆盖研究论文的部分规则。会议年份以所选版本为准。页面不会实时检索官网或向期刊提交论文，实际投稿前请核对最新要求。</p>
+  </dialog>
+</body>
+</html>
