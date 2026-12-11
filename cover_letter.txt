@@ -1,0 +1,9 @@
+Illustrative cover letter for the public software demo
+
+Dear Editor,
+
+Please consider “Counting Visitors in Short Observation Windows”.
+This short worked example compares two summaries of a synthetic series.
+
+The authors must confirm their identities, declarations and target venue
+before any submission. This sample is not a signed declaration.
