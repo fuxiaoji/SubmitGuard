@@ -15,7 +15,7 @@
 
 ## 接口
 
-GET /health、GET /api/config、GET /api/sample。POST /api/tasks 接受可选 file、venue、source、mode、stage、provider、paper_type、refresh 和临时 api_key。GET /api/tasks 列本会话近期任务，GET /api/tasks/{id} 返回状态和活动。POST /api/tasks/{id}/repair 从原件另开一次修复。云端密钥不留存，后续修复在没有新密钥时回到本地规则。GET /api/tasks/{id}/files/{name} 仅读取清单内文件。DELETE /api/tasks/{id} 删除已结束任务和该任务的文件，派生任务须单独删除。
+GET /health、GET /api/config、GET /api/sample。POST /api/intent 将任务描述传给所选云端 API，返回待确认的来源、目标、任务类型、约束、优先项、交付物和待确认事项。POST /api/tasks 接受可选 file、venue、source、mode、stage、provider、priority、paper_type、refresh 和临时 api_key。GET /api/tasks 列本会话近期任务，GET /api/tasks/{id} 返回状态和活动。POST /api/tasks/{id}/repair 从原件另开一次修复，沿用云端提供方及优先项。服务读取对应环境变量或本次提交的密钥，任务记录不保存密钥。GET /api/tasks/{id}/files/{name} 仅读取清单内文件。DELETE /api/tasks/{id} 删除已结束任务和该任务的文件，派生任务须单独删除。
 
 ## 编译边界
 

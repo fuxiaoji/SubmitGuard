@@ -1,14 +1,16 @@
-"""Extract editable task parameters using the local model."""
+"""Extract editable task parameters using the selected cloud API."""
 import json
 import re
 
 from .guides import EXPECTED, META, VENUES
-from .model import ask
+from .model import CLOUD_MODELS, ask
 
 RULE_IDS = tuple(META)
 
 
-def parse_intent(instruction):
+def parse_intent(instruction, provider="deepseek", key=""):
+    if provider not in CLOUD_MODELS:
+        raise ValueError("请选择云端模型")
     venue_field = {"type": "string", "enum": ["", *VENUES]}
     strings = {"type": "array", "items": {"type": "string"}, "maxItems": 5}
     fields = {
@@ -27,7 +29,7 @@ def parse_intent(instruction):
         "任务在副本中执行，不能代写研究正文、声明或自动投稿。超出能力的请求列入 confirm。"
         "\n用户原话：" + instruction
     )
-    result, info = ask("ollama", prompt, {"type": "object", "properties": fields, "required": list(fields)}, limit=480)
+    result, info = ask(provider, prompt, {"type": "object", "properties": fields, "required": list(fields)}, key)
     if (result["mode"] not in fields["mode"]["enum"]
             or any(result[k] not in venue_field["enum"] for k in ("source", "target"))):
         raise ValueError("无法识别投稿参数")
@@ -52,4 +54,4 @@ def parse_intent(instruction):
                 result["confirm"].append(note)
     tools = [{"rule": rule, "label": META[rule][0], "function": META[rule][1]}
              for rule in result["priority"]]
-    return {**result, "tools": tools, "model": info["model"]}
+    return {**{k: result[k] for k in fields}, "tools": tools, "model": info["model"], "provider": provider}

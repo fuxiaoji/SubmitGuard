@@ -75,7 +75,7 @@ function App() {
           const c=await api<Config>('/config')
           if(cancelled)return
           setConfig(c)
-          if(!c.models.includes('offline'))setPrefs(p=>({...p,provider:c.models[0]}))
+          setPrefs(p=>({...p,provider:c.models[0]}))
         }
         if (page==='task'&&id) {
           const t=await api<Task>('/tasks/'+encodeURIComponent(id))
@@ -100,7 +100,7 @@ function App() {
   const controls=config&&{config,prefs,setPrefs}
   const view=()=>{
     if(!config||!controls)return null
-    if(page==='task') return task && <Results t={task} key={task.id} config={config}/>
+    if(page==='task') return task && <Results t={task} key={task.id} config={config} apiKey={task.provider===prefs.provider ? prefs.key : ''}/>
     if(page==='settings')return <SettingsPage {...controls}/>
     if(['overview','manuscripts','history'].includes(page))return <Library config={config} route={route} tasks={history} reload={reload}/>
     return <NewTask {...controls} key={route} route={route}/>

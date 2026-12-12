@@ -1,5 +1,5 @@
 export type Venue = { id: string; name: string; url: string }
-export type Config = { public: boolean; venues: Venue[]; models: string[]; github?: string; sample: string }
+export type Config = { public: boolean; venues: Venue[]; models: string[]; configured: string[]; github?: string; sample: string }
 export type Mode = 'audit' | 'repair' | 'migrate'
 export type Settings = { provider: string; key: string; refresh: boolean; paper_type: string }
 export type Status = 'PASS' | 'FAIL' | 'WARNING' | 'UNKNOWN' | 'NOT_APPLICABLE' | 'NEEDS_AUTHOR_CONFIRMATION'
@@ -22,7 +22,7 @@ export const phases: Record<string, string> = {
   EXECUTE: '执行操作', VERIFY: '复核结果', REPLAN: '分析失败并重试', DELIVER: '整理交付文件',
   NEEDS_INPUT: '等待确认', DONE:'已完成', ERROR:'执行失败',
 }
-export const providers: Record<string, string> = {offline:'本地规则引擎',deepseek:'DeepSeek',minimax:'MiniMax',ollama:'Ollama'}
+export const providers: Record<string, string> = {offline:'仅规则检查',deepseek:'DeepSeek',minimax:'MiniMax'}
 export const stageNames: Record<string,string> = {initial:'初次投稿',revision:'返修',final:'终稿'}
 export const ago = (date: string, timeOnly = false) => {
   if (!date) return ''

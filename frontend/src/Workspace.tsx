@@ -3,21 +3,21 @@ import { ArrowRight, ArrowRightLeft, BookOpenText, Check, ChevronDown, ChevronRi
 import { api, ago, go, http, message, modes, providers, sizeLabel, stageNames, venueName, type Config, type Mode, type Settings, type Task } from './model'
 
 export type Controls = { config: Config; prefs: Settings; setPrefs: Dispatch<SetStateAction<Settings>> }
-type Intent = {mode:Mode|''; source:string; target:string; constraints:string[]; priority:string[]; tools:{rule:string;label:string;function:string}[]; deliverables:string[]; confirm:string[]}
+type Intent = {provider:string; mode:Mode|''; source:string; target:string; constraints:string[]; priority:string[]; tools:{rule:string;label:string;function:string}[]; deliverables:string[]; confirm:string[]}
 export function ErrorNote({text, retry}: {text: string; retry?:()=>void}) {
   return <div className="error-note" role="alert"><CircleAlert size={17}/><span>{text}</span>{retry && <button className="link" onClick={retry}>重试</button>}</div>
 }
 export function Options({config,prefs,setPrefs}: Controls) {
   const update = (fields: Partial<Settings>) => setPrefs(s => ({...s,...fields}))
-  const remote = ['minimax', 'deepseek'].includes(prefs.provider)
+  const remote = prefs.provider!=='offline'
   return <div className="options">
     <div className="fields">
       <label>执行引擎<select id="provider" value={prefs.provider} onChange={e=>update({provider:e.target.value, key:''})}>
         {config.models.map(v=><option value={v} key={v}>{providers[v] || v}</option>)}</select></label>
       <label>稿件类型<select id="paper_type" value={prefs.paper_type} onChange={e=>update({paper_type:e.target.value})}><option value="research">研究论文</option><option value="methods">方法论文</option><option value="software">软件论文</option></select></label>
-      {remote && <label>API Key<input type="password" autoComplete="off" value={prefs.key} onChange={e=>update({key:e.target.value})} placeholder="本次任务必填，不写入历史记录"/></label>}
+      {remote && <label>API Key<input type="password" autoComplete="off" value={prefs.key} onChange={e=>update({key:e.target.value})} placeholder={config.configured.includes(prefs.provider)?'已配置服务端密钥，可留空':'请输入本次调用的密钥'}/></label>}
     </div>
-    {remote && <p className="advisory">第三方模型仅接收公开规则和工具标识，可能产生调用费用。密钥保留在当前页面，刷新后清除。</p>}
+    {remote && <p className="advisory">云端模型接收任务描述、公开规则和工具编号。论文文件在本机处理。API 调用可能产生费用。</p>}
     {!config.public && <label className="checkline"><input type="checkbox" id="refresh" checked={prefs.refresh} onChange={e=>update({refresh:e.target.checked})}/><span>运行时刷新官方指南<small>关闭时读取已保存的指南摘录。开启后需要联网，可能增加等待时间。</small></span></label>}
   </div>
 }
@@ -32,16 +32,22 @@ export function NewTask({route, config, prefs, setPrefs}: Controls & {route:stri
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
   const [instruction,setInstruction] = useState('')
-  const [intent,setIntent] = useState<Intent>()
+  const [parsed,setParsed] = useState<Intent>()
+  const remote = prefs.provider!=='offline'
+  const intent = parsed?.provider===prefs.provider ? parsed : undefined
+  const needsKey = remote && !prefs.key.trim() && !config.configured.includes(prefs.provider)
   const [parsing,setParsing] = useState(false)
   const [confirmed,setConfirmed] = useState(false)
   const parse = async () => {
-    setParsing(true);setError('');setIntent(undefined);setConfirmed(false)
+    if (needsKey) {setError('请在运行设置中输入云端模型的 API Key。');return}
+    setParsing(true);setError('');setParsed(undefined);setConfirmed(false)
     try {
       const data = new FormData()
       data.append('instruction',instruction.trim())
+      data.append('provider',prefs.provider)
+      if(prefs.key.trim()) data.append('api_key',prefs.key.trim())
       const plan = await api<Intent>('/intent',{method:'POST',body:data})
-      setMode(plan.mode || 'audit');setSource(plan.source);setVenue(plan.target);setIntent(plan)
+      setMode(plan.mode || 'audit');setSource(plan.source);setVenue(plan.target);setParsed(plan)
     } catch(e) {setError(message(e))} finally {setParsing(false)}
   }
   const input = useRef<HTMLInputElement>(null)
@@ -56,10 +62,10 @@ export function NewTask({route, config, prefs, setPrefs}: Controls & {route:stri
   const start = async (e:FormEvent) => {
     e.preventDefault()
     if (busy || parsing) return
-    if (instruction.trim() && (!intent || !confirmed)) {setError('请先解析任务并核对参数，或清空文字使用表单。');return}
+    if (remote && instruction.trim() && (!intent || !confirmed)) {setError('请先解析任务并核对参数，或清空文字使用表单。');return}
     if (!venue || (mode==='migrate'&&!source)) {setError('请选择任务所需的期刊或会议。');return}
     if (mode==='migrate' && source===venue) {setError('请选择不同的原刊与目标刊。');return}
-    if (['deepseek','minimax'].includes(prefs.provider)&&!prefs.key.trim()) {setError('请在运行设置中输入本次模型调用的 API Key。');return}
+    if (needsKey) {setError('请在运行设置中输入本次模型调用的 API Key。');return}
     if (!sample&&!file) {setError('请上传论文工程，或选择公开示例。');return}
     const data = new FormData()
     if (intent?.priority.length) data.append('priority',intent.priority.join(','))
@@ -83,12 +89,12 @@ export function NewTask({route, config, prefs, setPrefs}: Controls & {route:stri
       <div className="mode-tabs">{([['audit',FileCheck2],['repair',WandSparkles],['migrate',GitCompareArrows]] as const).map(([m,Icon])=>
         <button key={m} data-testid={'mode-'+m} type="button" aria-pressed={mode===m} onClick={()=>pickMode(m)}><Icon size={17}/>{modes[m]}</button>)}</div>
       <div className="composer-main">
-        {!config.public && <div className="intent-entry">
-          <label htmlFor="instruction">用一句话描述投稿任务</label>
+        {remote && <div className="intent-entry">
+          <label htmlFor="instruction">用一句话描述投稿任务 · {providers[prefs.provider]} 云端解析</label>
           <textarea id="instruction" maxLength={1000} rows={2} value={instruction} disabled={parsing || busy}
             placeholder="例如：从 NeurIPS 转投 ICLR，保留正文，核对匿名信息并交付修改后的源码。"
-            onChange={e=>{setInstruction(e.target.value);setIntent(undefined);setConfirmed(false);setError('')}}/>
-          <button type="button" className="link" onClick={parse} disabled={parsing || busy || !instruction.trim()}>{parsing?'本机模型解析中…':'解析并填入任务参数'}</button>
+            onChange={e=>{setInstruction(e.target.value);setParsed(undefined);setConfirmed(false);setError('')}}/>
+          <button type="button" className="link" onClick={parse} disabled={parsing || busy || !instruction.trim()}>{parsing?'云端解析中…':'解析并填入任务参数'}</button>
           {intent && <div aria-live="polite" className="intent-review">
             {([['用户约束',intent.constraints],['候选检查工具',intent.tools.map(t=>t.label+'（'+t.function+'）')],['所需交付物',intent.deliverables],['待确认',intent.confirm]] as const).map(([label,values])=>values.length>0 && <p key={label}><b>{label}</b>　{values.join('、')}</p>)}
             <label><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>我已核对任务参数和待确认事项。工具按下方模式在副本上执行。</label>
@@ -118,7 +124,9 @@ export function NewTask({route, config, prefs, setPrefs}: Controls & {route:stri
         </div>
       </div>
       <details className="options-fold"><summary><Settings2 size={16}/>运行设置<span>{providers[prefs.provider]||prefs.provider} · {prefs.refresh?'在线刷新':'指南快照'}</span><ChevronDown size={15}/></summary>
-       <Options config={config} prefs={prefs} setPrefs={setPrefs}/>
+       <fieldset disabled={parsing || busy} style={{border:0,padding:0,margin:0,minWidth:0}}>
+         <Options config={config} prefs={prefs} setPrefs={setPrefs}/>
+       </fieldset>
       </details>
       {file && /\.pdf$/i.test(file.name) && mode!=='audit' && <p className="pdf-info">单独上传 PDF 只能核对可读取的证据。如需修改源码或切换模板，请上传 TeX 或完整工程。</p>}
       {error && <ErrorNote text={error}/>}

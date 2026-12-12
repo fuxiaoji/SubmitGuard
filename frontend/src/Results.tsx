@@ -145,13 +145,15 @@ function Delivery({t}: {t:Task}) {
     </section>
   </>
 }
-export function Results({t,config}: {t:Task;config:Config}) {
+export function Results({t,config,apiKey}: {t:Task;config:Config;apiKey:string}) {
   const [tab,setTab]=useState('rules')
   const [error,setError]=useState('')
   const [busy,setBusy]=useState(false)
   const repair=async()=>{
     setBusy(true);setError('')
-    try { const result=await api<{id:string}>('/tasks/'+t.id+'/repair',{method:'POST'});go('task/'+result.id) }
+    const body=new FormData()
+    if(apiKey) body.append('api_key',apiKey)
+    try { const result=await api<{id:string}>('/tasks/'+t.id+'/repair',{method:'POST',body});go('task/'+result.id) }
     catch(e){ setError(message(e));setBusy(false) }
   }
   const done = t.state==='DONE'

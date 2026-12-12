@@ -1,10 +1,20 @@
-"""Only public guideline fragments and tool IDs cross the model boundary in the app."""
+"""Cloud calls receive task descriptions or public guideline excerpts and tool IDs."""
 
 import json
 import os
 import time
 
 import httpx
+
+
+CLOUD_MODELS = {
+    "deepseek": ("https://api.deepseek.com/chat/completions", "deepseek-flash", "DEEPSEEK_API_KEY"),
+    "minimax": ("https://api.minimax.io/v1/chat/completions", "MiniMax-M4", "MINIMAX_API_KEY"),
+}
+
+
+def cloud_key(provider, key=""):
+    return key.strip() or os.getenv(CLOUD_MODELS[provider][2], "").strip()
 
 
 def ask(provider, prompt, schema, key="", limit=250):
@@ -29,15 +39,8 @@ def ask(provider, prompt, schema, key="", limit=250):
         raw = data["message"]["content"]
         usage = {"input": data.get("prompt_eval_count"), "output": data.get("eval_count")}
     else:
-        url, model, env = {
-            "deepseek": (
-                "https://api.deepseek.com/chat/completions",
-                "deepseek-flash",
-                "DEEPSEEK_API_KEY",
-            ),
-            "minimax": ("https://api.minimax.io/v1/chat/completions", "MiniMax-M4", "MINIMAX_API_KEY"),
-        }[provider]
-        key = key or os.getenv(env)
+        url, model, _ = CLOUD_MODELS[provider]
+        key = cloud_key(provider, key)
         if not key:
             raise ValueError("缺少所选模型的 API Key")
         request = {

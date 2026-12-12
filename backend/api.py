@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from .files import MAX, unpack
 from .guides import BASE, VENUES, search_venue
 from .intent import RULE_IDS, parse_intent
+from .model import CLOUD_MODELS, cloud_key
 from .workflow import new_task, run
 
 HOME = Path(os.getenv("SG_HOME", BASE / ".local")).resolve()
@@ -126,7 +127,8 @@ def config():
     return dict(
         public=PUBLIC,
         venues=search_venue(),
-        models=["offline"] if PUBLIC else ["offline", "ollama", "deepseek", "minimax"],
+        models=["offline"] if PUBLIC else [*CLOUD_MODELS, "offline"],
+        configured=[] if PUBLIC else [name for name in CLOUD_MODELS if cloud_key(name)],
         sample="Rolling Forecasts for a Small Inventory Ledger",
         github="https://github.com/fuxiaoji/SubmitGuard",
     )
@@ -145,15 +147,21 @@ def sample():
 
 
 @app.post("/api/intent")
-def intent(instruction: str = Form(..., min_length=1, max_length=1000)):
+def intent(
+    instruction: str = Form(..., min_length=1, max_length=1000),
+    provider: str = Form("deepseek"),
+    api_key: str = Form(""),
+):
     if PUBLIC:
         raise HTTPException(403, "自然语言任务仅在本地版提供")
     if not instruction.strip():
         raise HTTPException(422, "请输入任务描述")
+    if provider not in CLOUD_MODELS or not cloud_key(provider, api_key):
+        raise HTTPException(422, "请在运行设置中选择云端模型并配置 API Key")
     try:
-        return parse_intent(instruction.strip())
+        return parse_intent(instruction.strip(), provider, api_key)
     except (ValueError, KeyError, TypeError, RuntimeError, httpx.HTTPError):
-        raise HTTPException(503, "未能解析任务，请检查本机 Ollama 模型或使用下方表单") from None
+        raise HTTPException(503, "云端解析失败，请检查模型配置和网络后重试") from None
 
 
 @app.post("/api/tasks")
@@ -185,7 +193,7 @@ async def create(
         raise HTTPException(422, "请选择不同的来源与目标")
     if PUBLIC and (file or provider != "offline" or refresh or api_key):
         raise HTTPException(403, "演示版仅允许内置示例和本地引擎")
-    if provider in ("deepseek", "minimax") and not api_key:
+    if provider in CLOUD_MODELS and not cloud_key(provider, api_key):
         raise HTTPException(422, "请为本次任务输入 API Key")
     i = secrets.token_hex(16)
     name = Path(file.filename or "upload").name if file else "rolling-forecast.zip"
@@ -220,10 +228,13 @@ def task(request: Request, i: str):
 
 
 @app.post("/api/tasks/{i}/repair")
-def repair(request: Request, i: str):
+def repair(request: Request, i: str, api_key: str = Form("")):
     old = get(request.state.owner, i)
     if old["state"] == "RUNNING":
         raise HTTPException(409, "请等待当前任务结束")
+    provider = old["provider"] if not PUBLIC and old["provider"] in CLOUD_MODELS else "offline"
+    if provider in CLOUD_MODELS and not cloud_key(provider, api_key):
+        raise HTTPException(422, "请在运行设置中为原任务的云端模型配置 API Key 后重试")
     j = secrets.token_hex(16)
     shutil.copytree(HOME / i / "original", HOME / j / "original")
     t = new_task(
@@ -233,12 +244,14 @@ def repair(request: Request, i: str):
         "repair",
         old["stage"],
         old["source"],
-        old["provider"] if old["provider"] in ("offline", "ollama") else "offline",
+        provider,
         old["refresh"],
         old["paper_type"],
     )
     t["parent"] = i
-    return submit(t, request.state.owner, "")
+    if old.get("priority"):
+        t["priority"] = old["priority"]
+    return submit(t, request.state.owner, api_key)
 
 
 @app.get("/api/tasks/{i}/files/{name}")
