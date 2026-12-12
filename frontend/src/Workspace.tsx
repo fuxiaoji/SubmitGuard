@@ -3,6 +3,7 @@ import { ArrowRight, ArrowRightLeft, BookOpenText, Check, ChevronDown, ChevronRi
 import { api, ago, go, http, message, modes, providers, sizeLabel, stageNames, venueName, type Config, type Mode, type Settings, type Task } from './model'
 
 export type Controls = { config: Config; prefs: Settings; setPrefs: Dispatch<SetStateAction<Settings>> }
+type Intent = {mode:Mode|''; source:string; target:string; constraints:string[]; priority:string[]; tools:{rule:string;label:string;function:string}[]; deliverables:string[]; confirm:string[]}
 export function ErrorNote({text, retry}: {text: string; retry?:()=>void}) {
   return <div className="error-note" role="alert"><CircleAlert size={17}/><span>{text}</span>{retry && <button className="link" onClick={retry}>重试</button>}</div>
 }
@@ -30,6 +31,19 @@ export function NewTask({route, config, prefs, setPrefs}: Controls & {route:stri
   const [drag, setDrag] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [instruction,setInstruction] = useState('')
+  const [intent,setIntent] = useState<Intent>()
+  const [parsing,setParsing] = useState(false)
+  const [confirmed,setConfirmed] = useState(false)
+  const parse = async () => {
+    setParsing(true);setError('');setIntent(undefined);setConfirmed(false)
+    try {
+      const data = new FormData()
+      data.append('instruction',instruction.trim())
+      const plan = await api<Intent>('/intent',{method:'POST',body:data})
+      setMode(plan.mode || 'audit');setSource(plan.source);setVenue(plan.target);setIntent(plan)
+    } catch(e) {setError(message(e))} finally {setParsing(false)}
+  }
   const input = useRef<HTMLInputElement>(null)
   const setUpload = (f?: File) => {
     setError('')
@@ -41,11 +55,14 @@ export function NewTask({route, config, prefs, setPrefs}: Controls & {route:stri
   }
   const start = async (e:FormEvent) => {
     e.preventDefault()
-    if (busy) return
+    if (busy || parsing) return
+    if (instruction.trim() && (!intent || !confirmed)) {setError('请先解析任务并核对参数，或清空文字使用表单。');return}
+    if (!venue || (mode==='migrate'&&!source)) {setError('请选择任务所需的期刊或会议。');return}
     if (mode==='migrate' && source===venue) {setError('请选择不同的原刊与目标刊。');return}
     if (['deepseek','minimax'].includes(prefs.provider)&&!prefs.key.trim()) {setError('请在运行设置中输入本次模型调用的 API Key。');return}
     if (!sample&&!file) {setError('请上传论文工程，或选择公开示例。');return}
     const data = new FormData()
+    if (intent?.priority.length) data.append('priority',intent.priority.join(','))
     if (!sample && file) data.append('file',file)
     if (mode === 'migrate') data.append('source', source)
     for (const [k,v] of Object.entries({mode,venue,stage,paper_type:prefs.paper_type,provider:prefs.provider, refresh:String(prefs.refresh)})) data.append(k,v)
@@ -66,6 +83,17 @@ export function NewTask({route, config, prefs, setPrefs}: Controls & {route:stri
       <div className="mode-tabs">{([['audit',FileCheck2],['repair',WandSparkles],['migrate',GitCompareArrows]] as const).map(([m,Icon])=>
         <button key={m} data-testid={'mode-'+m} type="button" aria-pressed={mode===m} onClick={()=>pickMode(m)}><Icon size={17}/>{modes[m]}</button>)}</div>
       <div className="composer-main">
+        {!config.public && <div className="intent-entry">
+          <label htmlFor="instruction">用一句话描述投稿任务</label>
+          <textarea id="instruction" maxLength={1000} rows={2} value={instruction} disabled={parsing || busy}
+            placeholder="例如：从 NeurIPS 转投 ICLR，保留正文，核对匿名信息并交付修改后的源码。"
+            onChange={e=>{setInstruction(e.target.value);setIntent(undefined);setConfirmed(false);setError('')}}/>
+          <button type="button" className="link" onClick={parse} disabled={parsing || busy || !instruction.trim()}>{parsing?'本机模型解析中…':'解析并填入任务参数'}</button>
+          {intent && <div aria-live="polite" className="intent-review">
+            {([['用户约束',intent.constraints],['候选检查工具',intent.tools.map(t=>t.label+'（'+t.function+'）')],['所需交付物',intent.deliverables],['待确认',intent.confirm]] as const).map(([label,values])=>values.length>0 && <p key={label}><b>{label}</b>　{values.join('、')}</p>)}
+            <label><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>我已核对任务参数和待确认事项。工具按下方模式在副本上执行。</label>
+          </div>}
+        </div>}
         <div className="between field-heading"><h3>论文文件</h3><a className="link" href="/api/sample" download><Download size={14}/>下载示例工程</a></div>
         {!config.public && <input ref={input} type="file" accept=".zip,.tex,.pdf" hidden onChange={e=>setUpload(e.target.files?.[0])}/>}
         {sample || file ? <div className="selected-file">
@@ -79,9 +107,9 @@ export function NewTask({route, config, prefs, setPrefs}: Controls & {route:stri
           <button type="button" data-testid="use-sample" className="link" onClick={()=>{setSample(true);setError('')}}><CirclePlay size={15}/>使用公开示例</button>
         </div>}
         <div className={'fields venue-fields'+(mode==='migrate'?' pair':'')}>
-          {mode==='migrate' && <><label>原期刊或会议<select id="source" value={source} onChange={e=>setSource(e.target.value)}>{venueList}</select></label>
+          {mode==='migrate' && <><label>原期刊或会议<select id="source" value={source} onChange={e=>setSource(e.target.value)}><option value="">请选择原投稿目标</option>{venueList}</select></label>
           <button className="icon-btn" type="button" aria-label="对调原刊和目标刊" onClick={()=>{setSource(venue);setVenue(source)}}><ArrowRightLeft/></button></>}
-          <label>目标期刊或会议<select id="venue" value={venue} onChange={e=>setVenue(e.target.value)}>{venueList}</select></label>
+          <label>目标期刊或会议<select id="venue" value={venue} onChange={e=>setVenue(e.target.value)}><option value="">请选择目标</option>{venueList}</select></label>
           {mode!=='migrate'&&<label>投稿阶段<select id="stage" value={stage} onChange={e=>setStage(e.target.value)}>{Object.entries(stageNames).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>}
         </div>
         <div className="between under-venue">

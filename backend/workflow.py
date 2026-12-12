@@ -181,6 +181,11 @@ def run(t, home, save=lambda t: None, key="", rounds=3):
                 "WARNING",
                 tick,
             )
+    if t.get("priority"):
+        applicable = {r["rule_id"] for r in base if r["status"] == "unchecked"}
+        priority = [k for k in t["priority"] if k in applicable]
+        base.sort(key=lambda r: priority.index(r["rule_id"]) if r["rule_id"] in priority else len(priority))
+        event("COMPILE_RULES", "task_priority", "优先核验：" + ("、".join(priority) or "当前目标无对应条款"))
     if mode == "migrate":
         tick = time.perf_counter()
         old = fetch_official_guideline(t["source"], t.get("refresh", False))

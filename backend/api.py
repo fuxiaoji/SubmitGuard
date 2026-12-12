@@ -10,12 +10,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urlparse
 
+import httpx
 from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from .files import MAX, unpack
 from .guides import BASE, VENUES, search_venue
+from .intent import RULE_IDS, parse_intent
 from .workflow import new_task, run
 
 HOME = Path(os.getenv("SG_HOME", BASE / ".local")).resolve()
@@ -142,6 +144,18 @@ def sample():
     )
 
 
+@app.post("/api/intent")
+def intent(instruction: str = Form(..., min_length=1, max_length=1000)):
+    if PUBLIC:
+        raise HTTPException(403, "自然语言任务仅在本地版提供")
+    if not instruction.strip():
+        raise HTTPException(422, "请输入任务描述")
+    try:
+        return parse_intent(instruction.strip())
+    except (ValueError, KeyError, TypeError, RuntimeError, httpx.HTTPError):
+        raise HTTPException(503, "未能解析任务，请检查本机 Ollama 模型或使用下方表单") from None
+
+
 @app.post("/api/tasks")
 async def create(
     request: Request,
@@ -154,7 +168,11 @@ async def create(
     file: UploadFile | None = File(None),
     api_key: str = Form(""),
     paper_type: str = Form("research"),
+    priority: str = Form(""),
 ):
+    requested = list(dict.fromkeys(priority.split(","))) if priority else []
+    if any(v not in RULE_IDS for v in requested):
+        raise HTTPException(422, "无法识别优先检查项")
     if (
         venue not in VENUES
         or mode not in ("audit", "repair", "migrate")
@@ -181,11 +199,10 @@ async def create(
         raise HTTPException(
             400, str(e)[:160] if isinstance(e, ValueError) else "无法读取压缩包或文件格式"
         ) from None
-    return submit(
-        new_task(i, name, venue, mode, stage, source, provider, refresh, paper_type),
-        request.state.owner,
-        api_key,
-    )
+    task = new_task(i, name, venue, mode, stage, source, provider, refresh, paper_type)
+    if requested:
+        task["priority"] = requested
+    return submit(task, request.state.owner, api_key)
 
 
 @app.get("/api/tasks")
